@@ -59,3 +59,5 @@ results/*
 .idea/
 *.swp
 *.swo
+
+!ml/models/digit_cnn_model.keras
