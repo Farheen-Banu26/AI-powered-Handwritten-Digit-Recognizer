@@ -141,10 +141,11 @@ class RecognitionService:
         elapsed_ms = round((time.perf_counter() - start_time) * 1000, 2)
 
         # 4. Generate Voice Synthesis Text
+        spoken_number = recognized_number.lstrip("0") or "0"
         if digit_count == 1:
-            voice_text = f"The recognized digit is {recognized_number}."
+            voice_text = f"The recognized digit is {spoken_number}."
         else:
-            voice_text = f"The recognized number is {recognized_number}."
+            voice_text = f"The recognized number is {spoken_number}."
 
         # 5. Update Annotated Visual with Predicted Labels (e.g. "BOX #1 (1)")
         if image_bgr is not None and segmented_digits:

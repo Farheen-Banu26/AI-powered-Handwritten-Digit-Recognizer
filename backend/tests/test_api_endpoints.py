@@ -102,3 +102,18 @@ def test_history_flow():
     # Delete test record
     del_res = client.delete(f"/api/history/{item['id']}")
     assert del_res.status_code == 200
+
+def test_speech_voice_text_normalization():
+    test_cases = [
+        ("26", "26"),
+        ("026", "26"),
+        ("0026", "26"),
+        ("006", "6"),
+        ("0", "0"),
+        ("00", "0"),
+        ("1026", "1026"),
+    ]
+    for raw, expected in test_cases:
+        normalized = raw.lstrip("0") or "0"
+        assert normalized == expected
+

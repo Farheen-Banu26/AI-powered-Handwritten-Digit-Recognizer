@@ -165,7 +165,10 @@ export default function HistoryDashboard() {
                   <td style={{ padding: '12px', textAlign: 'right' }}>
                     <div style={{ display: 'flex', gap: '8px', justifyContent: 'flex-end' }}>
                       <button
-                        onClick={() => speak(item.digit_count === 1 ? `The recognized digit is ${item.recognized_number}` : `The recognized number is ${item.recognized_number}`)}
+                        onClick={() => {
+                          const spokenNumber = item.recognized_number ? (item.recognized_number.replace(/^0+/, '') || '0') : item.recognized_number;
+                          speak(item.digit_count === 1 ? `The recognized digit is ${spokenNumber}` : `The recognized number is ${spokenNumber}`);
+                        }}
                         className="btn btn-secondary"
                         style={{ padding: '6px', borderRadius: '6px' }}
                         title="Speak"
